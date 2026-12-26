@@ -107,7 +107,9 @@ export function paralume(filo = 6) { const G = new T.Group(), c = new T.Mesh(tor
 export function stanza(Q, { z = -4.6, terra = 0, alto = 14, largo = 70, intona = '#b8573f', perline = 0x5b3323, zoccolo = 2.5 }) {
   const m = new T.Mesh(new T.PlaneGeometry(largo, alto), stoffa(intonaco(intona, largo / 5, alto / 5))); m.position.set(0, terra + alto / 2, z); m.receiveShadow = true;
   const p = new T.Mesh(new T.PlaneGeometry(largo, 30), stoffa(cotto(largo / 3.4, 30 / 3.4), { roughness: .55 })); p.rotation.x = -Math.PI / 2; p.position.set(0, terra, z + 15); p.receiveShadow = true; Q.S.add(m, p);
-  const v = []; for (let x = -largo / 2; x < largo / 2; x += .5) v.push([scatola(.46, zoccolo, .08), perline, { p: [x, terra + zoccolo / 2, z + .04] }]); v.push([scatola(largo, .14, .22), perline, { p: [0, terra + zoccolo, z + .1] }], [scatola(largo, .26, .16), 0x3a2219, { p: [0, terra + .13, z + .08] }]); Q.S.add(cosa(v, MAT.cibo(), false));
+  const v = []; for (let x = -largo / 2; x < largo / 2; x += .5) v.push([scatola(.46, zoccolo, .08), perline, { p: [x, terra + zoccolo / 2, z + .04] }]); v.push([scatola(largo, .14, .22), perline, { p: [0, terra + zoccolo, z + .1] }], [scatola(largo, .26, .16), 0x3a2219, { p: [0, terra + .13, z + .08] }]); const l = cosa(v, MAT.cibo(), false); Q.S.add(l);
+  /* per chi cammina: parete, pavimento e perlinato arretrano insieme. Ognuno torna indietro di un suo disegno intero (5, 3,4 e mezza unità), e il salto non si vede */
+  return s => { m.position.x = -(s % 5); p.position.x = -(s % 3.4); l.position.x = -(s % .5); };
 }
 
 /* ---------- schegge: stesso nome e stessi comandi delle vecchie briciole, ma rimbalzano ---------- */

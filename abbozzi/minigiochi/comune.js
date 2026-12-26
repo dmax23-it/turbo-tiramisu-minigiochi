@@ -33,7 +33,8 @@ export function nota(f, dur = .12, tipo = 'triangle', vol = .12, fine = f) {
 export const suoni = {
   posa: () => nota(190, .1, 'triangle', .2, 110), perfetto: () => { nota(660, .1); setTimeout(() => nota(990, .16), 70); },
   crollo: () => { for (let i = 0; i < 9; i++) setTimeout(() => nota(300 + Math.random() * 1500, .09, 'square', .035, 120), i * 65); nota(120, .7, 'sawtooth', .09, 40); },
-  bene: () => [523, 659, 784].forEach((f, i) => setTimeout(() => nota(f, .15), i * 90)), male: () => nota(220, .45, 'sawtooth', .07, 90), tic: () => nota(900, .04, 'triangle', .06),
+  bene: () => [523, 659, 784].forEach((f, i) => setTimeout(() => nota(f, .15), i * 90)), male: () => nota(220, .45, 'sawtooth', .07, 90), gatto: () => { nota(560, .16, 'sawtooth', .05, 820); setTimeout(() => nota(820, .3, 'sawtooth', .05, 430), 150); }, frena: () => nota(950, .22, 'triangle', .07, 620), scivola: () => nota(320, .42, 'sine', .12, 1150), palla: () => nota(170, .14, 'sine', .22, 80),
+  coccio: () => nota(2100 + Math.random() * 1100, .07, 'triangle', .07), tic: () => nota(900, .04, 'triangle', .06),
 };
 
 /* scatola che cade: serve ai crolli. Gli spigoli sentono solo il piano (y verso il basso), le scatole tra loro no: per un crollo di un secondo non si nota */

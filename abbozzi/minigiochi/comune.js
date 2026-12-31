@@ -24,6 +24,7 @@ export function asse() {      /* da -1 a 1 */
 /* ---------- suoni: inviluppo morbido all'inizio e alla fine, se no fanno clic ---------- */
 let A = null; export const audio = { muto: leggi('muto', false) };
 export function sveglia() { try { A ??= new AudioContext(); if (A.state === 'suspended') A.resume(); } catch (_) { A = null; } }
+export const contesto = () => A;      /* per i suoni continui, come il motore della staccata */
 export function nota(f, dur = .12, tipo = 'triangle', vol = .12, fine = f) {
   if (!A || audio.muto) return; const t = A.currentTime, o = A.createOscillator(), g = A.createGain();
   o.type = tipo; o.frequency.setValueAtTime(f, t); o.frequency.exponentialRampToValueAtTime(Math.max(20, fine), t + dur);

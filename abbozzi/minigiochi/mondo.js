@@ -23,6 +23,7 @@ export function accendi(cv) {
   const g = new T.PMREMGenerator(R); aria = g.fromScene(s, .03).texture; g.dispose();
 }
 export function misura3d(w, h, tacca) { const d = Math.min(2, devicePixelRatio || 1), k = Math.min(w / W, h / H); R.setPixelRatio(d); R.setSize(w, h); Object.assign(vista, { scala: k, ox: (w - W * k) / 2, oy: tacca, h: (h - tacca) / k, w: w / k, asp: w / h }); }
+export const disegnatore = () => R;      /* per chi ha una scena tutta sua (staccata.js, comanda.js) */
 export const conta = () => ({ ordini: R.info.render.calls, triangoli: R.info.render.triangles, geometrie: R.info.memory.geometries });
 
 /* ---------- un mondo per partita ---------- */

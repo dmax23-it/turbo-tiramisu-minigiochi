@@ -1,7 +1,8 @@
 import { W, H, dito, tasti, sveglia, audio, leggi, scrivi, mioPilota, codiceBuono } from './comune.js';
 import { accendi, misura3d, vista, conta } from './mondo.js';
-import * as tiramisu from './tiramisu.js'; import * as cameriere from './cameriere.js'; import * as nonna from './nonna.js';
-const GIOCHI = { tiramisu, cameriere, nonna }, $ = i => document.getElementById(i), cv = $('c'), c = cv.getContext('2d');
+import * as tiramisu from './tiramisu.js'; import * as cameriere from './cameriere.js'; import * as nonna from './nonna.js'; import * as staccata from './staccata.js'; import * as comande from './comanda.js';
+/* la nonna è in panchina dal 31 dicembre 2026 (Lorenzo): fuori dal menu ma non cancellata. Per rimetterla basta spostarla in GIOCHI; i test la aprono ancora */
+const GIOCHI = { tiramisu, staccata, comanda: comande, cameriere }, TUTTI = { ...GIOCHI, nonna }, $ = i => document.getElementById(i), cv = $('c'), c = cv.getContext('2d');
 let G = null, quale = null, scala = 1, prima = 0, avanzo = 0, visto = false;
 accendi($('c3'));
 /* il mondo 3D riempie tutto lo schermo; le scritte stanno su un foglio trasparente sopra, largo 720 punti e attaccato in alto, sotto la tacca */
@@ -21,12 +22,12 @@ function elenco() { $('lista').replaceChildren(...Object.entries(GIOCHI).map(([k
   $('tot').textContent = Object.keys(GIOCHI).reduce((s, k) => s + (leggi('record.' + k, null)?.pizze || 0), 0); $('chi').textContent = mioPilota().di; $('muto').textContent = audio.muto ? 'Accendi i suoni' : 'Spegni i suoni'; }
 function via() { G?.Q.butta(); G = null; }
 function menu() { via(); $('menu').hidden = false; $('esito').hidden = $('alto').hidden = $('servi').hidden = true; elenco(); }
-function gioca(k) { sveglia(); quale = k; tasti.clear(); dita.clear(); dito.giu = false; via(); G = GIOCHI[k].nuovo(mioPilota().p); visto = false; avanzo = 0; $('menu').hidden = $('esito').hidden = true; $('alto').hidden = false; }
+function gioca(k) { sveglia(); quale = k; tasti.clear(); dita.clear(); dito.giu = false; via(); G = TUTTI[k].nuovo(mioPilota().p); visto = false; avanzo = 0; $('menu').hidden = $('esito').hidden = true; $('alto').hidden = false; }
 /* CARICAMENTO. Costruire la scena blocca la pagina per un attimo: prima si mostra la pizza (due giri di schermo, se no non fa in tempo a comparire), poi si lavora, poi si toglie.
    «Ancora una» invece riparte subito: i materiali sono già pronti e aspettare fa passare la voglia */
 const FRASI = ['La nonna sta apparecchiando.', 'Il mascarpone arriva dal frigo.', 'Il gatto è stato spostato. Per ora.', 'Si stira la tovaglia buona.', 'Si contano le olive.', 'Il cameriere si allaccia il papillon.'];
 let attesa = false; const schermo = () => new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-async function apri(k) { if (attesa) return; attesa = true; sveglia(); $('cT').textContent = GIOCHI[k].nome; $('cF').textContent = FRASI[Math.random() * FRASI.length | 0]; $('carica').className = ''; $('carica').hidden = false; const t = performance.now(); await schermo();
+async function apri(k) { if (attesa) return; attesa = true; sveglia(); $('cT').textContent = TUTTI[k].nome; $('cF').textContent = FRASI[Math.random() * FRASI.length | 0]; $('carica').className = ''; $('carica').hidden = false; const t = performance.now(); await schermo();
   try { gioca(k); G.Q.prepara(); G.disegna(c, 0); G.Q.rendi(0); await new Promise(r => setTimeout(r, Math.max(0, 900 - performance.now() + t))); window.__mg.attesa = Math.round(performance.now() - t); }
   catch (e) { console.error(e); menu(); $('cT').textContent = 'In cucina è caduto qualcosa'; $('cF').textContent = 'Il gioco non è partito. Ricarica la pagina.'; $('carica').className = 'rotto'; return; }
   $('carica').hidden = true; attesa = false; }
